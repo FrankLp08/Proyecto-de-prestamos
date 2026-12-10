@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/style.css">
+<title>Panel - CrediFácil</title>
+</head>
+<body>
+<main class="contenedor ancho">
+  <nav>
+    <button data-seccion="quienes">Quiénes somos</button>
+    <button data-seccion="solicitud">Solicitar préstamo</button>
+    <button id="cerrar">Cerrar sesión</button>
+  </nav>
+
+  <section id="quienes">
+    <h2>Misión</h2>
+    <p>Ofrecer préstamos en línea, claros y rápidos, a personas que necesitan apoyo financiero sin tener que ir a una sucursal.</p>
+    <h2>Visión</h2>
+    <p>Ser en 2030 una de las empresas de préstamos digitales más confiables de Colombia.</p>
+    <a class="boton" href="https://www.youtube.com/" target="_blank" rel="noopener">Ver video corporativo</a>
+  </section>
+
+  <section id="solicitud" hidden>
+    <form id="formCliente">
+      <label for="nombre">Nombre Completo</label>
+      <input id="nombre" required>
+      <label for="fecha">Fecha de nacimiento</label>
+      <input id="fecha" type="date" required>
+      <label for="profesion">Profesión</label>
+      <input id="profesion" required>
+      <label for="sueldo1">Salario 1 (COP)</label>
+      <input id="sueldo1" type="number" min="1" required>
+      <label for="sueldo2">Salario 2 (COP)</label>
+      <input id="sueldo2" type="number" min="1" required>
+      <label for="sueldo3">Salario 3 (COP)</label>
+      <input id="sueldo3" type="number" min="1" required>
+      <button>Guardar</button>
+    </form>
+    <p id="resultado" role="status"></p>
+  </section>
+</main>
+<script src="../js/panel.js"></script>
+</body>
+</html>

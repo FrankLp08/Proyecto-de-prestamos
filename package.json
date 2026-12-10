@@ -1,0 +1,8 @@
+{
+  "name": "proyecto-prestamos",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": { "start": "node server.js", "test": "playwright test" },
+  "dependencies": { "express": "^5.1.0" },
+  "devDependencies": { "@playwright/test": "^1.55.0" }
+}
