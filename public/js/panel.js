@@ -18,6 +18,11 @@ document.getElementById("cerrar").addEventListener("click", () => {
     location.href = "index.html";
 });
 
+// Borra al instante todo lo que no sea letra en el nombre
+document.getElementById("nombre").addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, "");
+});
+
 document.getElementById("formCliente").addEventListener("submit", async (e) => {
     e.preventDefault();
     const valor = id => document.getElementById(id).value.trim();

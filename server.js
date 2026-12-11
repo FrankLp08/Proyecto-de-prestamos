@@ -1,6 +1,6 @@
 const express = require("express");
 const path = require("path");
-const { calcularPromedio, evaluarPrestamo } = require("./logica/prestamo");
+const { calcularPromedio, evaluarPrestamo, nombreValido, esMayorDeEdad } = require("./logica/prestamo");
 
 const app = express();
 app.use(express.json());
@@ -27,6 +27,13 @@ app.post("/clientes", (req, res) => {
 
     if (!nombre || !fecha || !profesion || !sueldosValidos) {
         return res.status(400).json({ error: "Datos incompletos o inválidos" });
+    }
+
+    if (!nombreValido(nombre)) {
+        return res.status(400).json({ error: "El nombre solo puede tener letras" });
+    }
+    if (!esMayorDeEdad(fecha)) {
+        return res.status(400).json({ error: "Debe ser mayor de edad (18 años)" });
     }
 
     nombres.push(nombre);

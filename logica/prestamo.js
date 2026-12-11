@@ -7,4 +7,16 @@ function evaluarPrestamo(promedio) {
     return promedio > 3000000 ? "Aprobado" : "Rechazado";
 }
 
-module.exports = { calcularPromedio, evaluarPrestamo };
+// Solo letras (incluye tildes y ñ)
+function nombreValido(nombre) {
+    return /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$/.test(nombre);
+}
+
+// Mayor de edad: ya cumplió 18 años. La fecha llega como AAAA-MM-DD
+function esMayorDeEdad(fecha) {
+    const [anio, mes, dia] = fecha.split("-").map(Number);
+    const cumple18 = new Date(anio + 18, mes - 1, dia);
+    return cumple18 <= new Date();
+}
+
+module.exports = { calcularPromedio, evaluarPrestamo, nombreValido, esMayorDeEdad };
